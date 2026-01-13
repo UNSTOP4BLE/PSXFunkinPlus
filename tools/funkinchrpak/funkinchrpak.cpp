@@ -6,6 +6,10 @@
 #include <iostream>
 #include <fstream>
 
+#include <cstdlib>
+#include <vector>
+#include <algorithm>
+
 #include "json.hpp"
 using json = nlohmann::json;
 
@@ -21,6 +25,26 @@ typedef uint32_t u32;
 
 #define CHAR_SPEC_MISSANIM (1 << 0) //Has miss animations
 #define CHAR_SPEC_GIRLFRIEND (2 << 0) //Has gf animations
+
+std::string timToPng(const std::string &tim)
+{
+    std::string png = tim;
+    size_t p = png.rfind(".tim");
+    if (p != std::string::npos)
+        png.replace(p, 4, ".png");
+    return png;
+}
+
+void runCmd(const std::string &cmd)
+{
+    std::cout << cmd << std::endl;
+    int r = system(cmd.c_str());
+    if (r != 0)
+    {
+        std::cerr << "Command failed: " << cmd << std::endl;
+        exit(1);
+    }
+}
 
 struct __attribute__((packed)) Animation
 {
@@ -221,14 +245,50 @@ int main(int argc, char *argv[])
     }
 //        std::cout << "anim lmao" << std::endl;
 
-    //textures
-    new_char.size_textures = j["textures"].size();
-    
-    char texpaths[new_char.size_textures][32];
-    for (int i = 0; i < j["textures"].size(); i++) {
-        std::string curtex = j["textures"][i];
-        strncpy(texpaths[i], curtex.c_str(), 32);
-    }
+	// =========================
+	// Textures (from JSON)
+	// =========================
+	new_char.size_textures = j["textures"].size();
+	char texpaths[new_char.size_textures][32];
+
+	std::vector<std::string> tims;
+
+	for (int i = 0; i < j["textures"].size(); i++)
+	{
+		std::string curtex = j["textures"][i];
+		strncpy(texpaths[i], curtex.c_str(), 32);
+		tims.push_back(curtex);
+	}
+
+	// =========================
+	// PNG → TIM
+	// =========================
+	for (const std::string &tim : tims)
+	{
+		std::string png = timToPng(tim);
+
+		std::string cmd =
+			"tools/funkintimconv/funkintimconv \"" +
+			tim + "\" \"" + png + "\"";
+
+		runCmd(cmd);
+	}
+
+	// =========================
+	// Build ARC
+	// =========================
+	std::string arccmd = "tools/funkinarcpak/funkinarcpak \"";
+	arccmd += new_char.archive_path;
+	arccmd += "\"";
+
+	for (const std::string &tim : tims)
+	{
+		arccmd += " \"";
+		arccmd += tim;
+		arccmd += "\"";
+	}
+
+	runCmd(arccmd);
 
    //     std::cout << "tex lmao" << std::endl;
     std::ofstream binFile(std::string(argv[1]), std::ostream::binary);

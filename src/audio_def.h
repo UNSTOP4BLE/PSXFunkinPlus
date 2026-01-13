@@ -42,7 +42,7 @@ static const XA_TrackDef xa_tracks[] = {
     [XA_GameOver]     = {"\\MUSIC\\MENU.XA;1", "gameover",   XA_LENGTH(3800),  false},
     
     // Week 1 tracks (both in 1.XA)
-    [XA_Bopeebo] = {"\\MUSIC\\1.XA;1", "bopeebo", XA_LENGTH(7700), true},
+    [XA_Bopeebo] = {"\\MUSIC\\1.XA;1", "bopeebo", XA_LENGTH(25788), true},
     [XA_Fresh]   = {"\\MUSIC\\1.XA;1", "fresh",   XA_LENGTH(8000), true},
     
     // Week 2 tracks (both in 2.XA)  

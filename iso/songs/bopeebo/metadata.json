@@ -1,0 +1,26 @@
+{
+	"name": "Bopeebo",
+	"displayName": "Bopeebo - Kawai Sprite",
+	"characters": [
+		{ "file": "\\CHAR\\BF.CHR;1",  "position": [60, 100],  "scale": 1 },
+		{ "file": "\\CHAR\\DAD.CHR;1", "position": [-120, 100], "scale": 1 },
+		{ "file": "\\CHAR\\GF.CHR;1",  "position": [0, -10],    "scale": 1 }
+	],
+	"stageBackground": "Back_Default_New",
+	"cameraOffset": {
+		"position": [60, 100],
+		"zoom": 1
+	},
+	"songInfo": {
+		"track": "XA_Bopeebo",
+		"channel": 0
+	},
+	"chart": {
+		"week": 1,
+		"song": 1,
+	},
+	"nextStage": {
+		"path": "StageId_1_2",
+		"loadFlag": "STAGE_LOAD_FLAG"
+	}
+}

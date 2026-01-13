@@ -31,7 +31,7 @@ struct Section
 struct Note
 {
 	uint16_t pos; //1/12 steps
-	uint16_t type, pad = 0;
+	uint8_t type, pad = 0;
 };
 
 typedef int32_t fixed_t;

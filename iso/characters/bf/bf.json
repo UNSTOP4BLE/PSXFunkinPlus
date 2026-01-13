@@ -7,7 +7,6 @@
     "health_bar": "0xFF29B5D6",
     "focus": [-50, -65, 1],
     "scale": 1,
-
     "struct": [
         "BF_ArcMain_BF0",
         "BF_ArcMain_BF1",
@@ -17,7 +16,6 @@
         "BF_ArcMain_BF5",
         "BF_ArcMain_BF6"
     ],
-
     "frames": [
         ["BF_ArcMain_BF0", [  0,   0, 102,  99], [ 53,  92]], 
         ["BF_ArcMain_BF0", [103,   0, 102,  99], [ 53,  92]], 
@@ -78,10 +76,7 @@
         [12, [13, 14, 15, "ASCR_BACK", 1]],         
         [12, [16, 17, 18, 19, "ASCR_REPEAT"]]
     ],
-
-
     "archive": "\\CHAR\\BF.ARC;1",
-
     "textures": [            
         "bf0.tim",   
         "bf1.tim", 

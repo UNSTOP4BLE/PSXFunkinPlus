@@ -117,7 +117,7 @@ typedef struct
 typedef struct
 {
 	u16 pos; //1/12 steps
-	u16 type;
+	u8 type;
 } Note;
 
 typedef struct
